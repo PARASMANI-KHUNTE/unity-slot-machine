@@ -85,6 +85,21 @@ Packages/
 - **Staggered reel stops + easing** for a more realistic, juicy spin feel.
 - **Bet management & balance** with clear HUD/messaging.
 
+## Audio Feedback
+- **Spin riser:** rising chirp that plays when the spin starts, indicating the reel motion.
+- **Win sound:** a chord-like “ding” played on a regular 3-of-a-kind win.
+- **Bonus sound:** a brighter, rising-tone sound played when 3 Sevens land (bonus win).
+- **Button click:** subtle click on SPIN / BET +/- presses for tactile feedback.
+- All audio clips are generated at runtime via `AudioUtility` (sine-wave synthesis) so no external audio assets are required; inspector assignments override the generated clips if desired.
+
+## UI/UX Polish
+- **Win text flash:** the win message pulses between white and gold color during the win animation.
+- **Win banner pulse:** the win banner fades in/out repeatedly for additional visual emphasis.
+- **Text color themes:** win text uses gold (#FDD35F), bonus text uses amber (#FFD700), and normal HUD text is white.
+- **Balance/bet HUD:** clearly displays current balance and bet amount, updates immediately on bet changes and after each spin.
+- **Staggered reel stops:** reels 2 and 3 stop after reel 1, with 0.45s delay between each, creating a classic slot machine anticipation feel.
+- **Cubic ease-out animation:** reels ease smoothly to a stop rather than snapping instantly, improving the game feel.
+
 ## Tech
 - Engine: Unity 6000.7.1f1 (C#)
 - Platform: WebGL
