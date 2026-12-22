@@ -1,0 +1,5 @@
+﻿<Solution>
+  <Project Path="SlotMachine.Editor.csproj" />
+  <Project Path="SlotMachine.Runtime.csproj" />
+  <Project Path="SlotMachine.Tests.csproj" />
+</Solution>

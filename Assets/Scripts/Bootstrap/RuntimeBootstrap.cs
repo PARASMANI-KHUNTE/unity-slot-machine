@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
+using SlotMachine.Core;
 using SlotMachine.UI;
 
 namespace SlotMachine.Bootstrap
@@ -15,7 +15,7 @@ namespace SlotMachine.Bootstrap
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void EnsureBootstrap()
         {
-            if (FindObjectOfType<SlotMachineController>() != null) return;
+            if (FindAnyObjectByType<SlotMachineController>() != null) return;
             var go = new GameObject("SlotMachineBootstrap");
             DontDestroyOnLoad(go);
             go.AddComponent<RuntimeBootstrap>();
@@ -53,7 +53,7 @@ namespace SlotMachine.Bootstrap
             scaler.referenceResolution = new Vector2(1080, 1920);
             scaler.matchWidthOrHeight = 0.5f;
 
-            if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+            if (FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
             {
                 new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.EventSystems.StandaloneInputModule));
             }

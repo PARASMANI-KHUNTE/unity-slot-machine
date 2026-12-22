@@ -120,23 +120,20 @@ namespace SlotMachine.Core
                 yield return null;
             }
 
-            int targetBase = _symbols.Count + Mathf.Clamp(targetIndex, 0, _symbols.Count - 1);
-            float targetY = targetBase * symbolHeight;
-            while (targetY < y) targetY += setHeight; // always move forward
-            targetY += setHeight; // extra distance for satisfying decel
-
+            // Spin keeps y in [setHeight, 2*setHeight) (the middle copy).
+            // Land in the last copy: y = (2*count + targetIndex) * symbolHeight.
+            // This is always ahead of startY with no wrapping needed during ease-out,
+            // and the 3-copy strip guarantees there is enough content to reach it.
             float startY = y;
+            float targetY = (2 * _symbols.Count + Mathf.Clamp(targetIndex, 0, _symbols.Count - 1)) * symbolHeight;
+
             float t = 0f;
             while (t < stopDuration)
             {
                 t += Time.deltaTime;
                 float p = Mathf.Clamp01(t / stopDuration);
                 float eased = 1f - Mathf.Pow(1f - p, 3f); // easeOutCubic
-                float newY = Mathf.Lerp(startY, targetY, eased);
-                float wrapped = newY;
-                float wrapLimit = maxY + setHeight;
-                while (wrapped >= wrapLimit) wrapped -= setHeight;
-                strip.anchoredPosition = new Vector2(strip.anchoredPosition.x, wrapped);
+                strip.anchoredPosition = new Vector2(strip.anchoredPosition.x, Mathf.Lerp(startY, targetY, eased));
                 yield return null;
             }
 
